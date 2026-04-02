@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Development of the Theory of Evolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .interactive-section {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: #f1f5f9;
+            border-color: #3b82f6;
+        }
+
+        .hidden-answer {
+            display: none;
+        }
+
+        .show {
+            display: block;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .giraffe-neck {
+            transition: height 0.5s ease-out;
+        }
+
+        /* Speciation Sim Styles */
+        .spec-deer {
+            transition: all 1s ease-in-out;
+        }
+        .river-barrier {
+            transition: height 0.8s ease-in-out, opacity 0.5s;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="font-bold text-xl text-blue-600">Theory of Evolution</h1>
+            <nav class="hidden md:flex space-x-4 text-xs lg:text-sm font-semibold text-slate-600">
+                <a href="#darwin" class="hover:text-blue-600">Darwin & Wallace</a>
+                <a href="#lamarck" class="hover:text-blue-600">Lamarck</a>
+                <a href="#speciation" class="hover:text-blue-600">Speciation</a>
+                <a href="#progress-check" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition">Progress Check</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-20">
+
+        <!-- Intro Section & Learning Objectives -->
+        <section class="text-center space-y-6">
+            <!-- Updated title font size to 30px -->
+            <h2 class="text-[30px] font-bold text-slate-900">Development of the Theory of Evolution</h2>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 max-w-3xl mx-auto text-left">
+                <h3 class="font-bold text-blue-600 mb-2 uppercase text-xs tracking-widest">Learning Objectives</h3>
+                <ul class="space-y-2 text-sm text-slate-600">
+                    <li class="flex gap-2"><span>•</span> Describe how the work of Darwin and Wallace developed the theory of evolution by natural selection.</li>
+                    <li class="flex gap-2"><span>•</span> Compare Darwin and Lamarck’s theory of evolution.</li>
+                    <li class="flex gap-2"><span>•</span> Describe the process of speciation.</li>
+                </ul>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 pt-8">
+                <div class="card p-6 bg-blue-50 border-t-4 border-blue-500">
+                    <h3 class="font-bold mb-2 uppercase text-xs">Keywords</h3>
+                    <p class="text-sm">Evolution, Natural selection, Speciation</p>
+                </div>
+                <div class="card p-6 bg-green-50 border-t-4 border-green-500">
+                    <h3 class="font-bold mb-2 uppercase text-xs">Key Figures</h3>
+                    <p class="text-sm">Charles Darwin, Alfred Russel Wallace, Jean Baptiste de Lamarck</p>
+                </div>
+                <div class="card p-6 bg-purple-50 border-t-4 border-purple-500">
+                    <h3 class="font-bold mb-2 uppercase text-xs">Major Work</h3>
+                    <p class="text-sm">"On the Origin of Species" (1859)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Darwin & Wallace Section -->
+        <section id="darwin" class="space-y-8 scroll-mt-24">
+            <div class="flex items-center gap-4">
+                <div class="bg-blue-600 p-3 rounded-xl text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Darwin and Wallace's Work</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p class="text-lg leading-relaxed">
+                        During Darwin’s expedition on the <span class="font-bold">H.M.S Beagle in 1831</span> to the Galapagos Islands, he observed finches with drastically different beaks compared to those on the mainland. 
+                    </p>
+                    <p class="text-slate-600">
+                        Through years of experimentation and discussions with scientists, he published <strong>"On the Origin of Species"</strong> in 1859.
+                    </p>
+                    
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <h4 class="font-bold text-blue-700 mb-2">Alfred Russel Wallace</h4>
+                        <p class="text-sm">Wallace independently proposed natural selection. He jointly published with Darwin in 1858. His pioneering work on <strong>warning colouration</strong> in butterflies demonstrated how beneficial traits emerge.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-blue-600 mb-4 uppercase text-xs tracking-wider">The Three Pillars of Natural Selection</h4>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3">
+                                <span class="bg-blue-100 text-blue-600 font-bold rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 text-sm">1</span>
+                                <p><strong>Wide Variation:</strong> There is wide variation within a population for a characteristic.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="bg-blue-100 text-blue-600 font-bold rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 text-sm">2</span>
+                                <p><strong>Survival:</strong> Organisms with more adapted characteristics are likely to survive and reproduce.</p>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="bg-blue-100 text-blue-600 font-bold rounded-full h-6 w-6 flex items-center justify-center flex-shrink-0 text-sm">3</span>
+                                <p><strong>Inheritance:</strong> Survivors pass on their desirable genes to their offspring.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <svg viewBox="0 0 500 350" class="w-full max-w-md drop-shadow-xl">
+                        <circle cx="250" cy="175" r="160" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+                        <g transform="translate(100, 80) scale(0.8)">
+                            <path d="M20,60 Q40,10 90,40 T120,80 L120,100 Q80,120 20,60" fill="#334155" />
+                            <path d="M120,65 L170,80 L120,110 Z" fill="#1e293b" stroke="#0f172a" />
+                            <circle cx="95" cy="55" r="4" fill="white" />
+                            <text x="90" y="145" text-anchor="middle" class="text-[14px] font-bold" fill="#475569">Seed Crusher</text>
+                        </g>
+                        <g transform="translate(280, 80) scale(0.8)">
+                            <path d="M20,60 Q40,10 90,40 T120,80 L120,100 Q80,120 20,60" fill="#64748b" />
+                            <path d="M120,70 L160,75 L120,85 Z" fill="#1e293b" />
+                            <circle cx="95" cy="55" r="4" fill="white" />
+                            <text x="90" y="145" text-anchor="middle" class="text-[14px] font-bold" fill="#475569">Insect Picker</text>
+                        </g>
+                        <g transform="translate(190, 210) scale(0.8)">
+                            <path d="M20,60 Q40,10 90,40 T120,80 L120,100 Q80,120 20,60" fill="#475569" />
+                            <path d="M120,68 Q150,75 175,95 Q140,90 120,85 Z" fill="#1e293b" />
+                            <circle cx="95" cy="55" r="4" fill="white" />
+                            <text x="90" y="145" text-anchor="middle" class="text-[14px] font-bold" fill="#475569">Cactus Prober</text>
+                        </g>
+                        <text x="250" y="330" text-anchor="middle" class="text-[10px] font-black uppercase tracking-widest" fill="#94a3b8">Darwin's Finch Variations</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lamarck Section -->
+        <section id="lamarck" class="space-y-8 scroll-mt-24">
+            <div class="flex items-center gap-4">
+                <div class="bg-green-600 p-3 rounded-xl text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Lamarck’s Theory of Evolution</h2>
+            </div>
+
+            <div class="grid md:grid-cols-1 gap-12 items-center">
+                <div class="space-y-4 text-lg">
+                    <p>Jean Baptiste de Lamarck proposed the <strong>inheritance of acquired characteristics</strong>, suggesting that organisms change based on environmental needs.</p>
+                </div>
+                
+                <div class="flex justify-center bg-white p-8 rounded-3xl shadow-sm border border-slate-100 overflow-x-auto">
+                    <svg viewBox="0 0 800 320" class="min-w-[600px] w-full max-w-4xl">
+                        <g transform="translate(40, 20)">
+                            <text x="60" y="20" text-anchor="middle" class="text-[14px] font-bold" fill="#059669">1. Need (Environment)</text>
+                            <rect x="0" y="240" width="120" height="40" rx="10" fill="#f0fdf4" />
+                            <rect x="30" y="190" width="45" height="50" rx="8" fill="#f59e0b" />
+                            <rect x="58" y="150" width="10" height="50" rx="4" fill="#f59e0b" />
+                            <circle cx="65" cy="150" r="10" fill="#f59e0b" />
+                            <circle cx="70" cy="148" r="2" fill="#1e293b" />
+                            <text x="60" y="270" text-anchor="middle" class="text-[11px] italic" fill="#64748b">Short-necked ancestor</text>
+                        </g>
+                        <g transform="translate(190, 150)"><path d="M0,0 L40,0 M30,-10 L40,0 L30,10" fill="none" stroke="#94a3b8" stroke-width="2" /></g>
+                        <g transform="translate(270, 20)">
+                            <text x="100" y="20" text-anchor="middle" class="text-[14px] font-bold" fill="#059669">2. Acquired Habit (Use)</text>
+                            <rect x="0" y="240" width="200" height="40" rx="10" fill="#f0fdf4" />
+                            <rect x="160" y="80" width="8" height="160" fill="#78350f" />
+                            <circle cx="164" cy="60" r="35" fill="#059669" />
+                            <rect x="30" y="190" width="45" height="50" rx="8" fill="#f59e0b" />
+                            <rect x="58" y="100" width="10" height="100" rx="4" fill="#f59e0b" stroke="#d97706" stroke-dasharray="2,2" />
+                            <circle cx="65" cy="100" r="10" fill="#f59e0b" />
+                            <circle cx="70" cy="98" r="2" fill="#1e293b" />
+                            <text x="100" y="270" text-anchor="middle" class="text-[11px] italic" fill="#64748b">Stretching leads to growth</text>
+                        </g>
+                        <g transform="translate(500, 150)"><path d="M0,0 L40,0 M30,-10 L40,0 L30,10" fill="none" stroke="#94a3b8" stroke-width="2" /></g>
+                        <g transform="translate(580, 20)">
+                            <text x="80" y="20" text-anchor="middle" class="text-[14px] font-bold" fill="#059669">3. Inheritance</text>
+                            <rect x="0" y="240" width="160" height="40" rx="10" fill="#f0fdf4" />
+                            <rect x="130" y="80" width="8" height="160" fill="#78350f" />
+                            <circle cx="134" cy="60" r="35" fill="#059669" />
+                            <rect x="30" y="190" width="45" height="50" rx="8" fill="#f59e0b" />
+                            <rect x="58" y="90" width="10" height="110" rx="4" fill="#f59e0b" />
+                            <circle cx="65" cy="90" r="10" fill="#f59e0b" />
+                            <circle cx="70" cy="88" r="2" fill="#1e293b" />
+                            <text x="80" y="270" text-anchor="middle" class="text-[11px] italic" fill="#64748b">Longer neck inherited</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card p-6 border-l-4 border-green-500">
+                        <h4 class="font-bold mb-2">Use and Disuse</h4>
+                        <p class="text-sm leading-relaxed">Continuous use makes a characteristic stronger, while disuse makes it weaker until it disappears.</p>
+                    </div>
+                    <div class="card p-6 border-l-4 border-green-500">
+                        <h4 class="font-bold mb-2">Preservation of Changes</h4>
+                        <p class="text-sm leading-relaxed">Improved characteristics acquired through habit are preserved and passed to offspring.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems/Limitations Section -->
+        <section id="problems" class="space-y-8 scroll-mt-24">
+            <div class="flex items-center gap-4">
+                <div class="bg-red-600 p-3 rounded-xl text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Problems with the Theories</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-6 border-t-4 border-blue-600">
+                    <h3 class="font-bold text-xl mb-4 text-blue-800">Darwin’s Challenges</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2"><span>⚠️</span> Challenged creationism (the idea God created all life).</li>
+                        <li class="flex gap-2"><span>⚠️</span> Insufficient evidence available at the time of publication.</li>
+                        <li class="flex gap-2"><span>⚠️</span> The mechanism of inheritance was completely unknown.</li>
+                    </ul>
+                </div>
+                <div class="card p-6 border-t-4 border-green-600">
+                    <h3 class="font-bold text-xl mb-4 text-green-800">Lamarck’s Challenges</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2"><span>⚠️</span> Physical injuries or learned skills are not inherited.</li>
+                        <li class="flex gap-2"><span>⚠️</span> Fossil evidence often shows extinction rather than gradual change.</li>
+                        <li class="flex gap-2"><span>⚠️</span> Improvements are explained, but not the initial emergence of traits.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Speciation Section -->
+        <section id="speciation" class="space-y-8 scroll-mt-24">
+            <div class="flex items-center gap-4">
+                <div class="bg-purple-600 p-3 rounded-xl text-white">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Speciation Process</h2>
+            </div>
+
+            <!-- Speciation Simulation -->
+            <div class="card p-8 bg-slate-50 border-2 border-purple-100">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold text-purple-700">Simulation: Geographic Isolation</h3>
+                </div>
+
+                <div class="relative w-full h-[300px] bg-white rounded-2xl border border-slate-200 overflow-hidden mb-6">
+                    <div id="speciation-river" class="river-barrier absolute left-1/2 top-0 -translate-x-1/2 w-12 bg-blue-400 opacity-0 h-0 z-10"></div>
+                    <div id="speciation-arena" class="relative w-full h-full p-10 flex justify-between">
+                        <div id="pop-left" class="w-1/2 h-full relative grid grid-cols-3 gap-2 content-center px-4"></div>
+                        <div id="pop-right" class="w-1/2 h-full relative grid grid-cols-3 gap-2 content-center px-4"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 items-center justify-center">
+                    <button id="spec-btn-1" class="bg-purple-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-purple-700 transition">1. Isolate</button>
+                    <button id="spec-btn-2" disabled class="bg-slate-200 text-slate-400 font-bold py-2 px-6 rounded-lg transition">2. Selection</button>
+                    <button id="spec-btn-3" disabled class="bg-slate-200 text-slate-400 font-bold py-2 px-6 rounded-lg transition">3. Speciate</button>
+                    <button id="spec-reset" class="bg-slate-100 text-slate-600 font-bold py-2 px-6 rounded-lg hover:bg-slate-200 transition">Reset</button>
+                </div>
+                <div id="spec-log" class="mt-4 text-center text-sm font-medium text-slate-500 h-6">Click "Isolate" to begin.</div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p class="leading-relaxed">A population can become isolated by geographic barriers. Over time, groups become so varied they can no longer interbreed for fertile offspring.</p>
+                </div>
+                <div class="card p-6 bg-slate-50">
+                    <h4 class="font-bold mb-2">Species Definition</h4>
+                    <p class="text-sm italic">"A group that can produce fertile offspring."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS CHECK SECTION -->
+        <section id="progress-check" class="space-y-12 scroll-mt-24">
+            <div class="flex items-center gap-4">
+                <div class="bg-orange-500 p-3 rounded-xl text-white shadow-md">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold">Progress Check</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Squirrel Task -->
+                <div class="card p-8 bg-blue-600 text-white shadow-xl">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span>Task 1: The Grand Canyon Squirrels</span>
+                    </h3>
+                    <div class="space-y-4 mb-6">
+                        <p class="opacity-90 leading-relaxed text-sm">
+                            Explain the step-by-step process that led to the development of the <strong>Abert’s</strong> and <strong>Kaibab</strong> squirrels as distinct species.
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <textarea id="squirrel-input" rows="4" 
+                            class="w-full p-4 rounded-xl text-slate-800 focus:ring-4 focus:ring-blue-300 outline-none transition placeholder-slate-400 text-sm"
+                            placeholder="Isolation, variation, selection..."></textarea>
+                        <div class="flex gap-3">
+                            <button onclick="markSquirrelTask()" class="bg-white text-blue-600 px-6 py-2 rounded-lg font-bold hover:bg-blue-50 transition">Mark Answer</button>
+                            <button onclick="toggleAnswer('squirrel-ans-manual')" class="text-blue-100 hover:text-white transition text-xs">View Model Answer</button>
+                        </div>
+                        <div id="squirrel-feedback" class="hidden p-4 rounded-xl bg-blue-700/50 border border-blue-400/30 text-sm"></div>
+                        <div id="squirrel-ans-manual" class="hidden-answer mt-6 p-6 bg-blue-700 rounded-xl space-y-3 text-sm border border-blue-400">
+                            <p>1. <strong>Isolation:</strong> Separation by geographic barrier (the canyon).</p>
+                            <p>2. <strong>Mutation:</strong> Random genetic variations in separate groups.</p>
+                            <p>3. <strong>Selection:</strong> Different environmental pressures lead to unique adaptations.</p>
+                            <p>4. <strong>Speciation:</strong> Groups become unable to interbreed for fertile offspring.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Entry Questions -->
+                <div class="card p-8 bg-slate-900 text-white shadow-xl space-y-8">
+                    <h3 class="text-xl font-bold flex items-center gap-2 text-slate-200">
+                        <span>Task 2: Quick Knowledge Review</span>
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div class="space-y-3 p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                            <label class="block font-bold text-slate-400 text-sm">Q1. State three observations Darwin based his theory of evolution on.</label>
+                            <textarea id="q-darwin-obs" rows="2" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition text-sm"></textarea>
+                            <button onclick="checkTextQ('q-darwin-obs')" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition uppercase">Check</button>
+                            <div id="q-darwin-obs-feedback" class="hidden text-xs mt-2 p-3 rounded-lg border"></div>
+                        </div>
+
+                        <div class="space-y-3 p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                            <label class="block font-bold text-slate-400 text-sm">Q2. State three limitations of Lamarck's theory of evolution.</label>
+                            <textarea id="q-lamarck-lim" rows="2" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition text-sm"></textarea>
+                            <button onclick="checkTextQ('q-lamarck-lim')" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition uppercase">Check</button>
+                            <div id="q-lamarck-lim-feedback" class="hidden text-xs mt-2 p-3 rounded-lg border"></div>
+                        </div>
+
+                        <div class="space-y-3 p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                            <label class="block font-bold text-slate-400 text-sm">Q3. Define speciation.</label>
+                            <textarea id="q-spec-def" rows="2" class="w-full bg-slate-900 border border-slate-700 p-4 rounded-xl text-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition text-sm"></textarea>
+                            <button onclick="checkTextQ('q-spec-def')" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition uppercase">Check</button>
+                            <div id="q-spec-def-feedback" class="hidden text-xs mt-2 p-3 rounded-lg border"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-12 text-center text-xs opacity-60">
+        &copy; 2023
+    </footer>
+
+    <script>
+        // --- Text Question Marking ---
+        function checkTextQ(id) {
+            const input = document.getElementById(id).value.toLowerCase();
+            const feedback = document.getElementById(id + '-feedback');
+            feedback.classList.remove('hidden');
+            let points = 0, msg = "", colorClass = "";
+            
+            if (id === 'q-darwin-obs') {
+                ['variation', 'survive', 'reproduce', 'pass on', 'inherit', 'genes'].forEach(k => { if(input.includes(k)) points++; });
+                if(points >= 2) { msg = "Correct! You mentioned Variation, Survival, and Inheritance."; colorClass = "bg-green-900/30 border-green-500 text-green-300"; }
+                else { msg = "Review the 'Three Pillars': Variation, Survival, and Inheritance."; colorClass = "bg-yellow-900/30 border-yellow-500 text-yellow-300"; }
+            } else if (id === 'q-lamarck-lim') {
+                ['injury', 'skill', 'natural selection', 'evidence', 'extinct', 'physical'].forEach(k => { if(input.includes(k)) points++; });
+                if(points >= 2) { msg = "Great! You correctly identified limitations."; colorClass = "bg-green-900/30 border-green-500 text-green-300"; }
+                else { msg = "Hint: Physical injuries or learned skills are not passed to offspring."; colorClass = "bg-yellow-900/30 border-yellow-500 text-yellow-300"; }
+            } else if (id === 'q-spec-def') {
+                ['isolate', 'interbreed', 'fertile', 'species'].forEach(k => { if(input.includes(k)) points++; });
+                if(points >= 2) { msg = "Correct definition! Speciation requires isolation and prevent interbreeding."; colorClass = "bg-green-900/30 border-green-500 text-green-300"; }
+                else { msg = "Mention isolation and inability to interbreed for fertile offspring."; colorClass = "bg-yellow-900/30 border-yellow-500 text-yellow-300"; }
+            }
+            feedback.className = `text-xs mt-2 p-3 rounded-lg border ${colorClass}`;
+            feedback.innerHTML = msg;
+        }
+
+        // --- Squirrel Marking ---
+        function markSquirrelTask() {
+            const input = document.getElementById('squirrel-input').value.toLowerCase();
+            const feedback = document.getElementById('squirrel-feedback');
+            const checks = [
+                { f: input.includes('isolas') || input.includes('barrier') || input.includes('separat') },
+                { f: input.includes('mutat') || input.includes('variat') },
+                { f: input.includes('select') || input.includes('surviv') },
+                { f: input.includes('interbreed') || input.includes('fertile') }
+            ];
+            const score = checks.filter(c => c.f).length;
+            feedback.classList.remove('hidden');
+            if(score < 3) feedback.innerHTML = "Keep trying! Mention geographic isolation and natural selection pressures.";
+            else feedback.innerHTML = "<strong>Excellent!</strong> You explained the process of speciation clearly.";
+        }
+
+        // --- Speciation Sim ---
+        const river = document.getElementById('speciation-river'), popLeft = document.getElementById('pop-left'), popRight = document.getElementById('pop-right');
+        const specLog = document.getElementById('spec-log'), specLabels = document.getElementById('species-labels');
+        const b1 = document.getElementById('spec-btn-1'), b2 = document.getElementById('spec-btn-2'), b3 = document.getElementById('spec-btn-3'), bReset = document.getElementById('spec-reset');
+        const dSvg = (c) => `<svg class="spec-deer w-6 h-6 mx-auto" viewBox="0 0 100 100" fill="${c}"><rect x="20" y="40" width="60" height="30" rx="10" /><rect x="65" y="15" width="10" height="30" rx="5" /><circle cx="75" cy="15" r="10" /><rect x="25" y="70" width="5" height="20" /><rect x="70" y="70" width="5" height="20" /></svg>`;
+        function spawn() { popLeft.innerHTML = ''; popRight.innerHTML = ''; for(let i=0; i<6; i++) { popLeft.innerHTML += dSvg('#94a3b8'); popRight.innerHTML += dSvg('#94a3b8'); } }
+        b1.onclick = () => { river.style.height = '100%'; river.style.opacity = '1'; specLog.innerText = "Isolation by a river."; b1.disabled = true; b1.classList.add('opacity-50'); b2.disabled = false; b2.classList.replace('bg-slate-200', 'bg-purple-600'); b2.classList.replace('text-slate-400', 'text-white'); };
+        b2.onclick = () => { specLog.innerText = "Selection takes place."; popLeft.querySelectorAll('svg').forEach(d => d.style.fill = '#3b82f6'); popRight.querySelectorAll('svg').forEach(d => d.style.fill = '#ef4444'); b2.disabled = true; b2.classList.add('opacity-50'); b3.disabled = false; b3.classList.replace('bg-slate-200', 'bg-purple-600'); b3.classList.replace('text-slate-400', 'text-white'); };
+        b3.onclick = () => { specLog.innerText = "Speciation complete."; specLabels.style.opacity = '1'; b3.disabled = true; b3.classList.add('opacity-50'); };
+        bReset.onclick = () => { river.style.height = '0'; river.style.opacity = '0'; specLabels.style.opacity = '0'; spawn(); specLog.innerText = "Click 'Isolate' to begin."; b1.disabled = false; b1.classList.remove('opacity-50'); b2.disabled = b3.disabled = true; };
+
+        function toggleAnswer(id) { document.getElementById(id).classList.toggle('show'); }
+        window.onload = () => { spawn(); };
+    </script>
+</body>
+</html>
